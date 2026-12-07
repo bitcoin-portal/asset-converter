@@ -95,4 +95,16 @@ final class AssetConvertersTests: XCTestCase {
         XCTAssertEqual(sut.convertAssetIdV2ToProviderAsset(assetIdV2: "TRX-TRC20-TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t", provider: .onramper), "usdt_tron")
         XCTAssertEqual(sut.convertAssetIdV2ToProviderAsset(assetIdV2: "TRX-TRX-TRX", provider: .moonpay), "TRX")
     }
+
+    func testCanConvertMoonpayMaticProviderAssetsToAssetIdV2() {
+        XCTAssertEqual(sut.convertProviderAssetToAssetIdV2(asset: "MATIC_POLYGON", provider: .moonpay), "MATIC-MATIC-MATIC")
+        XCTAssertEqual(sut.convertProviderAssetToAssetIdV2(asset: "MATIC", provider: .moonpay), "ETH-ERC20-0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6")
+        XCTAssertEqual(sut.convertProviderAssetToAssetIdV2(asset: "POL_POLYGON", provider: .moonpay), nil)
+        XCTAssertEqual(sut.convertProviderAssetToAssetIdV2(asset: "POL", provider: .moonpay), nil)
+    }
+
+    func testCanConvertMoonpayMaticAssetIdV2ToProviderAsset() {
+        XCTAssertEqual(sut.convertAssetIdV2ToProviderAsset(assetIdV2: "MATIC-MATIC-MATIC", provider: .moonpay), "MATIC_POLYGON")
+        XCTAssertEqual(sut.convertAssetIdV2ToProviderAsset(assetIdV2: "ETH-ERC20-0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6", provider: .moonpay), "MATIC")
+    }
 }
