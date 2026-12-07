@@ -95,4 +95,18 @@ final class AssetConvertersTests: XCTestCase {
         XCTAssertEqual(sut.convertAssetIdV2ToProviderAsset(assetIdV2: "TRX-TRC20-TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t", provider: .onramper), "usdt_tron")
         XCTAssertEqual(sut.convertAssetIdV2ToProviderAsset(assetIdV2: "TRX-TRX-TRX", provider: .moonpay), "TRX")
     }
+
+    func testCanConvertMoonpayMaticAndPolProviderAssetsToAssetIdV2() {
+        XCTAssertEqual(sut.convertProviderAssetToAssetIdV2(asset: "POL_POLYGON", provider: .moonpay), "MATIC-MATIC-MATIC")
+        XCTAssertEqual(sut.convertProviderAssetToAssetIdV2(asset: "MATIC_POLYGON", provider: .moonpay), "MATIC-MATIC-MATIC")
+        XCTAssertEqual(sut.convertProviderAssetToAssetIdV2(asset: "POL", provider: .moonpay), "ETH-ERC20-0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6")
+        XCTAssertEqual(sut.convertProviderAssetToAssetIdV2(asset: "MATIC", provider: .moonpay), "ETH-ERC20-0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6")
+    }
+
+    // The reverse map is built by iterating a Dictionary, so when two codes share an asset, which
+    // one comes back varies between launches. Callers pick the code from MoonPay's own list.
+    func testMoonpayMaticAndPolAssetIdV2ConvertToEitherProviderAsset() {
+        XCTAssertTrue(["POL_POLYGON", "MATIC_POLYGON"].contains(sut.convertAssetIdV2ToProviderAsset(assetIdV2: "MATIC-MATIC-MATIC", provider: .moonpay)))
+        XCTAssertTrue(["POL", "MATIC"].contains(sut.convertAssetIdV2ToProviderAsset(assetIdV2: "ETH-ERC20-0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6", provider: .moonpay)))
+    }
 }
